@@ -1,0 +1,816 @@
+{
+  "_meta": {
+    "purpose": "Calibration set for OPS-51 AI Humanizer detector",
+    "total_samples": 50,
+    "structure": "20 AI (Claude-generated, should fail) + 20 human (TODO, should pass) + 10 borderline (constructed, should land near threshold)",
+    "thresholds": {
+      "reddit": 75,
+      "linkedin": 65,
+      "outreach": 70,
+      "facebook": 70,
+      "email": 65
+    },
+    "expected_range_meaning": "Inclusive [min, max] score the sample should land in after calibration. Use as regression test when tuning severities.",
+    "instructions": "30 samples below are fully populated. 20 marked 'TODO_HUMAN_PUBLIC' or 'TODO_TEAM_PRIVATE' need text filled in — see calibration_collection_guide.md for sourcing instructions.",
+    "status": "COMPLETE_V1",
+    "filled_count": 50,
+    "pending_count": 0,
+    "pending_sample_ids": [],
+    "v1_calibration_note": "V1 COMPLETE: 50/50 samples populated. 20 AI samples (Claude-generated, should fail) + 20 human samples (7 real public + 13 fresh-write in FC team voice) + 10 borderline (constructed). Calibration can proceed against the full set.",
+    "critical_calibration_targets": [
+      "All 20 AI samples must score below platform threshold",
+      "Jon's 3 LinkedIn POSTS (human_linkedin_01-03) must pass threshold 65 despite heavy emoji-bullet structure",
+      "Jon's LinkedIn COMMENT (human_linkedin_04) must pass despite 'not X. It's Y.' pattern",
+      "human_email_04 must score 80+ (gold standard human signal — meta voice with distinctive Jon phrasing)",
+      "human_facebook_03 must pass despite two-word standalone paragraph (tests burstiness handles intentional variance)",
+      "8+ of 10 borderline samples must land within their expected_range"
+    ]
+  },
+  "samples": [
+    {
+      "id": "ai_reddit_01",
+      "label": "ai",
+      "platform": "reddit",
+      "expected_range": [
+        0,
+        55
+      ],
+      "source": "claude_generated",
+      "prompt_context": "r/copywriting answering 'how do I land my first client'",
+      "tells_present": [
+        "Great question opener",
+        "When it comes to",
+        "leverage",
+        "robust",
+        "dive into",
+        "navigate",
+        "landscape",
+        "unlock",
+        "journey",
+        "em-dash",
+        "Hope this helps"
+      ],
+      "text": "Great question! When it comes to landing your first client, there are several key strategies you'll want to leverage. First, build a robust portfolio that showcases your unique voice. Second, dive into platforms like Upwork and LinkedIn to navigate the freelance landscape effectively. Finally, don't underestimate the power of networking — reaching out to your existing connections can unlock opportunities you never knew existed. The journey isn't easy, but with persistence and the right approach, you'll find success. Hope this helps!"
+    },
+    {
+      "id": "ai_reddit_02",
+      "label": "ai",
+      "platform": "reddit",
+      "expected_range": [
+        0,
+        55
+      ],
+      "source": "claude_generated",
+      "prompt_context": "r/marketing answering 'best cold email subject lines'",
+      "tells_present": [
+        "In today's",
+        "landscape",
+        "em-dash",
+        "it's not just X it's Y",
+        "tricolon",
+        "drives results"
+      ],
+      "text": "In today's competitive marketing landscape, crafting effective cold email subject lines is crucial. The best subject lines are personalized, intriguing, and concise — they pique curiosity without being clickbait. Some proven approaches include: asking a thought-provoking question, mentioning a mutual connection, or referencing a specific pain point. Remember, your subject line is the gateway to your message. It's not just about getting opened — it's about starting a meaningful conversation that drives results."
+    },
+    {
+      "id": "ai_reddit_03",
+      "label": "ai",
+      "platform": "reddit",
+      "expected_range": [
+        0,
+        55
+      ],
+      "source": "claude_generated",
+      "prompt_context": "r/Entrepreneur answering 'should I niche down or stay broad'",
+      "tells_present": [
+        "fantastic question",
+        "game-changer",
+        "it's important to note",
+        "resonates",
+        "leverage",
+        "sustainable",
+        "ultimately",
+        "em-dash",
+        "journey"
+      ],
+      "text": "This is a fantastic question that many entrepreneurs grapple with. Niching down can be a game-changer, but it's important to note that timing matters. Initially, staying broad allows you to explore different markets and identify what truly resonates with your strengths. Once you have a clearer understanding of your value proposition, you can begin to niche down strategically. This approach lets you leverage your unique expertise while building a sustainable, scalable business. Ultimately, the choice depends on your goals — but I'd recommend embracing the journey of discovery first."
+    },
+    {
+      "id": "ai_reddit_04",
+      "label": "ai",
+      "platform": "reddit",
+      "expected_range": [
+        0,
+        55
+      ],
+      "source": "claude_generated",
+      "prompt_context": "r/sales answering 'how to follow up without being annoying'",
+      "tells_present": [
+        "art and a science",
+        "tricolon",
+        "it's not just X it's Y",
+        "deepen",
+        "demonstrate",
+        "commitment"
+      ],
+      "text": "Following up effectively is both an art and a science. The key is to add value with each touch point rather than simply checking in. Here are some strategies that have proven effective: share a relevant industry insight, offer a helpful resource, or reference a recent development in their company. Persistence is important, but it's not just about frequency — it's about being intentional and providing genuine value. Remember, every follow-up is an opportunity to deepen the relationship and demonstrate your commitment to their success."
+    },
+    {
+      "id": "ai_linkedin_01",
+      "label": "ai",
+      "platform": "linkedin",
+      "expected_range": [
+        0,
+        50
+      ],
+      "source": "claude_generated",
+      "prompt_context": "Announcing a product launch",
+      "tells_present": [
+        "Excited to announce",
+        "em-dash",
+        "elevate",
+        "unlock",
+        "this isn't just X. It's Y",
+        "tricolon",
+        "seamless",
+        "intuitive",
+        "engagement bait"
+      ],
+      "text": "Excited to announce the launch of our latest product! After months of dedication, our team has built something truly special — a solution designed to elevate your workflow and unlock new levels of productivity. This isn't just another tool. It's a comprehensive platform built with our users in mind. Three things that make it different: seamless integration, intuitive design, and powerful automation capabilities. We can't wait for you to experience it. Drop your thoughts below — what would you want to see in your ideal productivity tool?"
+    },
+    {
+      "id": "ai_linkedin_02",
+      "label": "ai",
+      "platform": "linkedin",
+      "expected_range": [
+        0,
+        50
+      ],
+      "source": "claude_generated",
+      "prompt_context": "Sharing 3 lessons from losing a deal",
+      "tells_present": [
+        "Here's what I learned",
+        "numbered listicle",
+        "em-dash",
+        "fundamentally changed",
+        "Every setback is an opportunity",
+        "engagement bait"
+      ],
+      "text": "Here's what I learned from losing a $50K deal last month: Sometimes the most valuable lessons come from our failures, not our successes. Three takeaways that fundamentally changed my approach to sales: 1) Listen more than you speak — really listen to what your prospect isn't saying. 2) Don't be afraid to walk away from a bad fit. 3) The follow-up is where deals are won or lost. Every setback is an opportunity to refine your approach. What's the most important lesson you've learned from a deal that didn't close? Drop your thoughts below."
+    },
+    {
+      "id": "ai_linkedin_03",
+      "label": "ai",
+      "platform": "linkedin",
+      "expected_range": [
+        0,
+        50
+      ],
+      "source": "claude_generated",
+      "prompt_context": "Hot take on AI in copywriting",
+      "tells_present": [
+        "Hot take",
+        "em-dash",
+        "landscape is evolving",
+        "here's the thing",
+        "leverage",
+        "amplify",
+        "navigate",
+        "ultimately",
+        "embrace"
+      ],
+      "text": "Hot take: AI won't replace copywriters — it will replace copywriters who don't use AI. The copywriting landscape is evolving rapidly, and those who fail to adapt will be left behind. But here's the thing: AI is a tool, not a substitute for genuine creativity and strategic thinking. The best copywriters of tomorrow will be the ones who leverage AI to amplify their unique voice, not replace it. They'll use it to navigate research faster, ideate more efficiently, and ultimately deliver more value to their clients. The future belongs to copywriters who embrace the tools — not fear them."
+    },
+    {
+      "id": "ai_linkedin_04",
+      "label": "ai",
+      "platform": "linkedin",
+      "expected_range": [
+        0,
+        50
+      ],
+      "source": "claude_generated",
+      "prompt_context": "Career advice for new marketers",
+      "tells_present": [
+        "journey",
+        "em-dash",
+        "tricolon",
+        "fundamentals",
+        "good vs great",
+        "marathon not a sprint",
+        "engagement bait"
+      ],
+      "text": "To every junior marketer starting their journey: the path won't be linear, and that's okay. After 10 years in this industry, here's the most important advice I can share — focus on building these three core skills: data literacy, storytelling, and adaptability. Don't get distracted by the latest tools or tactics. The fundamentals are what separate good marketers from great ones. Invest in yourself, surround yourself with people who challenge you, and never stop learning. Your career is a marathon, not a sprint. What's the best career advice you've received? Let me know in the comments."
+    },
+    {
+      "id": "ai_outreach_01",
+      "label": "ai",
+      "platform": "outreach",
+      "expected_range": [
+        0,
+        50
+      ],
+      "source": "claude_generated",
+      "prompt_context": "Cold email to a SaaS founder offering copywriting services",
+      "tells_present": [
+        "I hope this email finds you well",
+        "I came across",
+        "innovative",
+        "unlock",
+        "compelling",
+        "high-converting",
+        "elevate",
+        "support your team's goals"
+      ],
+      "text": "Hi [Name], I hope this email finds you well. I came across your company recently and was impressed by your innovative approach to SaaS marketing. As a copywriter specializing in SaaS, I've helped companies like yours unlock significant growth through compelling email sequences and high-converting landing pages. I'd love to explore how we might collaborate to elevate your marketing efforts. Would you be open to a brief 15-minute call next week to discuss how I can support your team's goals? Looking forward to hearing from you. Best regards, [Name]"
+    },
+    {
+      "id": "ai_outreach_02",
+      "label": "ai",
+      "platform": "outreach",
+      "expected_range": [
+        0,
+        50
+      ],
+      "source": "claude_generated",
+      "prompt_context": "LinkedIn DM to a marketing director",
+      "tells_present": [
+        "wanted to reach out",
+        "impressive work",
+        "resonated",
+        "em-dash",
+        "leaders like yourself",
+        "drive measurable results",
+        "synergies"
+      ],
+      "text": "Hi [Name], I wanted to reach out as I noticed your impressive work at [Company]. Your recent post about content strategy really resonated with me — particularly your insights on customer-centric marketing. I help marketing leaders like yourself drive measurable results through strategic content initiatives. Would love to connect and explore potential synergies. Are you open to a quick chat next week? Looking forward to hearing from you. Cheers, [Name]"
+    },
+    {
+      "id": "ai_outreach_03",
+      "label": "ai",
+      "platform": "outreach",
+      "expected_range": [
+        0,
+        50
+      ],
+      "source": "claude_generated",
+      "prompt_context": "Follow-up email after no reply",
+      "tells_present": [
+        "circle back",
+        "navigate the complexities",
+        "unlock",
+        "genuinely love to explore",
+        "valuable"
+      ],
+      "text": "Hi [Name], Following up on my previous message. I understand you're incredibly busy, so I wanted to circle back and see if my last email reached you. To recap, I help B2B SaaS companies like yours navigate the complexities of customer acquisition and unlock new growth opportunities. I'd genuinely love to explore how we might work together. Even a brief 10-minute conversation could be valuable. Would next Tuesday or Wednesday work better for a quick chat? Thanks again for your time. Best, [Name]"
+    },
+    {
+      "id": "ai_outreach_04",
+      "label": "ai",
+      "platform": "outreach",
+      "expected_range": [
+        0,
+        50
+      ],
+      "source": "claude_generated",
+      "prompt_context": "Intro email from a mutual connection",
+      "tells_present": [
+        "em-dash",
+        "unlock the full potential",
+        "valuable synergies",
+        "explore",
+        "potentially connecting"
+      ],
+      "text": "Hi [Name], [Mutual contact] suggested I reach out — they mentioned you might be the right person to connect with regarding content marketing. I'll keep this brief: I lead content strategy at FascinateCopy and we've been helping organizations like yours unlock the full potential of their content marketing efforts. [Mutual contact] thought there might be valuable synergies between what we do and your current initiatives. Would you be open to a 20-minute conversation next week to explore? Looking forward to potentially connecting. Best, [Name]"
+    },
+    {
+      "id": "ai_facebook_01",
+      "label": "ai",
+      "platform": "facebook",
+      "expected_range": [
+        0,
+        55
+      ],
+      "source": "claude_generated",
+      "prompt_context": "Comment on a friend's business milestone post",
+      "tells_present": [
+        "incredible achievement",
+        "truly shine through",
+        "inspiring",
+        "journey",
+        "em-dash",
+        "future endeavors",
+        "absolutely deserve"
+      ],
+      "text": "Congratulations on this incredible achievement! Your hard work and dedication truly shine through in everything you do. It's so inspiring to see how far you've come on this journey. Wishing you continued success in all your future endeavors — you absolutely deserve this and so much more! Can't wait to see what amazing things you accomplish next!"
+    },
+    {
+      "id": "ai_facebook_02",
+      "label": "ai",
+      "platform": "facebook",
+      "expected_range": [
+        0,
+        55
+      ],
+      "source": "claude_generated",
+      "prompt_context": "Advice in a marketing FB group",
+      "tells_present": [
+        "Great question opener",
+        "When it comes to",
+        "consistency is key",
+        "value-driven",
+        "resonates",
+        "tricolon",
+        "marathon not sprint",
+        "Hope this helps"
+      ],
+      "text": "Great question! When it comes to growing your audience organically, consistency is absolutely key. Here's what's worked for me: focus on creating value-driven content that resonates with your target audience, engage authentically with your community, and don't be afraid to share your unique perspective. Remember, building an audience is a marathon — not a sprint. Be patient with the process and trust that your efforts will compound over time. Hope this helps!"
+    },
+    {
+      "id": "ai_facebook_03",
+      "label": "ai",
+      "platform": "facebook",
+      "expected_range": [
+        0,
+        55
+      ],
+      "source": "claude_generated",
+      "prompt_context": "Comment in a founders group about pricing",
+      "tells_present": [
+        "em-dash",
+        "don't undervalue yourself",
+        "value your expertise",
+        "it's not just X it's Y",
+        "premium provider",
+        "race to the bottom"
+      ],
+      "text": "Pricing is honestly one of the most challenging aspects of running a business. My biggest advice — don't undervalue yourself. When you charge what you're worth, you attract clients who truly value your expertise. It's not just about the numbers — it's about positioning yourself as a premium provider in your space. Start by clearly understanding your value proposition, then price accordingly. The right clients will pay for quality work. Don't race to the bottom!"
+    },
+    {
+      "id": "ai_facebook_04",
+      "label": "ai",
+      "platform": "facebook",
+      "expected_range": [
+        0,
+        55
+      ],
+      "source": "claude_generated",
+      "prompt_context": "Congratulating someone on a launch",
+      "tells_present": [
+        "absolutely amazing",
+        "em-dash",
+        "momentous milestone",
+        "tricolon",
+        "vision to life",
+        "resonate",
+        "exciting new chapter"
+      ],
+      "text": "This is absolutely amazing! Congratulations on the launch — what a momentous milestone for you and your team. Your dedication, creativity, and relentless pursuit of excellence have brought this vision to life. The product looks stunning and I have no doubt it will resonate with so many people. Wishing you incredible success on this exciting new chapter! 🚀"
+    },
+    {
+      "id": "ai_email_01",
+      "label": "ai",
+      "platform": "email",
+      "expected_range": [
+        0,
+        50
+      ],
+      "source": "claude_generated",
+      "prompt_context": "Replying to client question about timeline",
+      "tells_present": [
+        "Thank you so much for reaching out",
+        "completely understand",
+        "navigate this together",
+        "em-dash",
+        "transparent",
+        "every step of the way",
+        "don't hesitate"
+      ],
+      "text": "Hi [Name], Thank you so much for reaching out with your question about the project timeline. I completely understand the importance of clarity around deliverables, and I appreciate your patience as we navigate this together. Currently, we're on track to deliver the first draft by next Friday — though I want to be transparent that we may need an additional 2-3 days to ensure the final quality meets our shared standards. I'll keep you updated every step of the way. Please don't hesitate to reach out if you have any other questions or concerns. Best regards, [Name]"
+    },
+    {
+      "id": "ai_email_02",
+      "label": "ai",
+      "platform": "email",
+      "expected_range": [
+        0,
+        50
+      ],
+      "source": "claude_generated",
+      "prompt_context": "Declining a project politely",
+      "tells_present": [
+        "Thank you so much",
+        "exciting opportunity",
+        "After careful consideration",
+        "truly fascinating",
+        "em-dash",
+        "attention and dedication it deserves",
+        "stay connected",
+        "Warm regards"
+      ],
+      "text": "Hi [Name], Thank you so much for thinking of me for this exciting opportunity. After careful consideration, I've decided that I won't be able to take on this project at this time. While the work sounds truly fascinating, I want to be honest with you — my current commitments don't allow me to give your project the attention and dedication it deserves. I would love to stay connected and revisit the possibility of working together in the future. Wishing you the very best with this initiative. Warm regards, [Name]"
+    },
+    {
+      "id": "ai_email_03",
+      "label": "ai",
+      "platform": "email",
+      "expected_range": [
+        0,
+        50
+      ],
+      "source": "claude_generated",
+      "prompt_context": "Requesting a deadline extension",
+      "tells_present": [
+        "I hope this email finds you well",
+        "I'm writing to discuss",
+        "proactively reach out",
+        "high quality standards",
+        "completely understand",
+        "happy to discuss"
+      ],
+      "text": "Hi [Name], I hope this email finds you well. I'm writing to discuss the upcoming deadline for the Q4 campaign deliverables. Due to some unexpected developments on my end, I wanted to proactively reach out and request a brief extension. Specifically, I'd like to propose pushing the deadline by 3 business days, which would give me the necessary time to ensure the final output meets the high quality standards we've established. I completely understand if this isn't feasible, and I'm happy to discuss any alternatives that work for you. Thank you for your understanding and flexibility. Best regards, [Name]"
+    },
+    {
+      "id": "ai_email_04",
+      "label": "ai",
+      "platform": "email",
+      "expected_range": [
+        0,
+        50
+      ],
+      "source": "claude_generated",
+      "prompt_context": "Reply to feedback on a draft",
+      "tells_present": [
+        "Thank you so much",
+        "em-dash",
+        "truly appreciate",
+        "thoughtful feedback",
+        "invaluable",
+        "elevate the final output",
+        "Please don't hesitate",
+        "genuinely looking forward"
+      ],
+      "text": "Hi [Name], Thank you so much for the thoughtful feedback on the draft — I truly appreciate the time and care you took to provide such detailed insights. Your perspective is invaluable, and I can see how the suggested changes will significantly elevate the final output. I'll incorporate your feedback right away and will have a revised version to you by end of day tomorrow. Please don't hesitate to reach out if anything else comes to mind in the meantime. I'm genuinely looking forward to delivering something we can both be proud of! Best, [Name]"
+    },
+    {
+      "id": "borderline_reddit_01",
+      "label": "borderline_ai_edited",
+      "platform": "reddit",
+      "expected_range": [
+        60,
+        78
+      ],
+      "source": "claude_constructed",
+      "construction_note": "Lightly edited AI: lowercased, fragments, kept one em-dash, removed obvious tells",
+      "text": "honestly the best advice i can give is just start. portfolio doesn't matter as much as people think — you can always rewrite samples later. send 20 cold dms a day, get told no, learn what makes people say yes. that's the whole game really. dont overthink the niche thing either, you'll find it by accident"
+    },
+    {
+      "id": "borderline_reddit_02",
+      "label": "borderline_human_polished",
+      "platform": "reddit",
+      "expected_range": [
+        70,
+        88
+      ],
+      "source": "claude_constructed",
+      "construction_note": "Polished human voice: clean grammar, but specific numbers, strong opinion, real phrasing",
+      "text": "The biggest thing I learned at my last agency: most marketers conflate activity with progress. We had a team of 8 cranking out content nobody read because nobody ever stopped to ask whether the content was the actual lever. Pick the one channel that actually moves your specific business, then beat it to death. Everything else is procrastination dressed up as strategy."
+    },
+    {
+      "id": "borderline_linkedin_01",
+      "label": "borderline_ai_edited",
+      "platform": "linkedin",
+      "expected_range": [
+        55,
+        70
+      ],
+      "source": "claude_constructed",
+      "construction_note": "AI listicle structure but lowercased and roughed up",
+      "text": "Just lost a deal that I should have won. Spent two weeks on it. Three lessons before I move on: i talked too much in the discovery call. i didn't ask about budget early enough. and i let the prospect ghost me for 8 days before following up. won't make those mistakes again."
+    },
+    {
+      "id": "borderline_linkedin_02",
+      "label": "borderline_human_polished",
+      "platform": "linkedin",
+      "expected_range": [
+        65,
+        85
+      ],
+      "source": "claude_constructed",
+      "construction_note": "Real human voice but professionally polished",
+      "text": "I keep seeing posts about AI replacing marketers. After running campaigns for 4 SaaS companies this year using Claude and GPT extensively, here's the boring truth: AI is a junior employee that needs detailed briefs. Strip away the hype and that's all it is. The marketers who win are the ones who can write the brief. Everyone else thinks the AI is the work."
+    },
+    {
+      "id": "borderline_outreach_01",
+      "label": "borderline_ai_edited",
+      "platform": "outreach",
+      "expected_range": [
+        60,
+        75
+      ],
+      "source": "claude_constructed",
+      "construction_note": "Slightly templated but specific and casual",
+      "text": "Hi Sarah - saw your post about churn last week. We work with B2B SaaS companies on retention email sequences and I think there's something there I could help with. Worth a 15 min call? No pitch deck, just looking at your data and giving honest feedback."
+    },
+    {
+      "id": "borderline_outreach_02",
+      "label": "borderline_human_polished",
+      "platform": "outreach",
+      "expected_range": [
+        70,
+        88
+      ],
+      "source": "claude_constructed",
+      "construction_note": "Specific, contrarian, real argument",
+      "text": "Hey Marco, your team at Vendir is hiring 3 copywriters according to the careers page. Before you fill those roles, I'd be curious if you've considered fractional copy leadership instead — I run that for two SaaS companies right now and the unit economics work way better than full-time at your stage. 20 min next week?"
+    },
+    {
+      "id": "borderline_facebook_01",
+      "label": "borderline_ai_edited",
+      "platform": "facebook",
+      "expected_range": [
+        60,
+        78
+      ],
+      "source": "claude_constructed",
+      "construction_note": "Lowercased AI congratulations with specific reference",
+      "text": "congrats!! so happy for you — what a milestone. you've been grinding for years and it shows. the brand looks great too, your designer killed it"
+    },
+    {
+      "id": "borderline_facebook_02",
+      "label": "borderline_human_polished",
+      "platform": "facebook",
+      "expected_range": [
+        70,
+        88
+      ],
+      "source": "claude_constructed",
+      "construction_note": "Polished but specific and vulnerable",
+      "text": "I've been quietly building this for 14 months and finally launched yesterday. Nobody knows how scary that is until you do it. Thanks to everyone who tested early and told me the v1 was bad."
+    },
+    {
+      "id": "borderline_email_01",
+      "label": "borderline_ai_edited",
+      "platform": "email",
+      "expected_range": [
+        55,
+        72
+      ],
+      "source": "claude_constructed",
+      "construction_note": "Casual but still has one corporate phrase",
+      "text": "hey - extension is fine, push to friday. just send me a draft of anything you've got so far so i know we're on the same page. ttyl"
+    },
+    {
+      "id": "borderline_email_02",
+      "label": "borderline_human_polished",
+      "platform": "email",
+      "expected_range": [
+        65,
+        85
+      ],
+      "source": "claude_constructed",
+      "construction_note": "Clean professional email but with specific reasoning",
+      "text": "Yes to the extension. Just one thing — if you can send me whatever you have by Wednesday, even rough, I can use it for the Thursday board prep. Final version Friday is fine."
+    },
+    {
+      "id": "human_reddit_01",
+      "label": "human",
+      "platform": "reddit",
+      "expected_range": [
+        78,
+        95
+      ],
+      "source": "reddit_public_r_copywriting",
+      "text": "Coming back here after 7 months to share that this post (plus other helpful souls in this sub that offered advice when I was asking questions starting out) is pretty much all I needed to start my career as a copywriter. Here's the timeline of how it happened:\n- Month 1: I got my first gig writing emails for a pressure washing company (they actually found me from reddit).\n- Month 2: started getting jobs on Upwork. Not many, but enough to help pad my portfolio.\n-Month 3: Got a job as a temp copywriter at an agency part time.\n-Month 5: Got a raise at the agency.\n-Month 6: Temp job came to an end (although they kept me on for small jobs) and started experiencing a lull, but kept pitching and practicing daily, fluffed up my portfolio as much as possible.\n-Month 7: Landed my first big job that pays more/hr than I've ever made in my life. And it's part time so I can still work with freelance clients on top of that if I want (I won't even have to if I choose). Same month also got a few freelance clients and had to start referring people because I'm booked up.\nThank you so much [name] for taking the time to post this way back when. I can't imagine how many people you've helped that you don't even know about. I'm so happy with this career and the work life balance it has given me. Can't say thanks enough.",
+      "calibration_note": "Long-form personal story with specific timeline. Should clearly pass — strong human signals."
+    },
+    {
+      "id": "human_reddit_02",
+      "label": "human",
+      "platform": "reddit",
+      "expected_range": [
+        75,
+        92
+      ],
+      "source": "reddit_public_r_copywriting",
+      "text": "I am so thrilled right now, I could cry with joy. I know that's pretty cheesy but I just accepted an amazing offer at a local agency as a copywriter. I am counting down the days, man. This introductory post is going to help me prepare for the coming days, along with other materials I have in hand.\nI had a great run in journalism for about 8 years, and teaching and leadership in English Language/Adult Ed for about 2 years. As time went on, I realized more and more that I just want to write for people, craft what they need to get their shit done. And if my writing does the trick, that's fulfilling enough.\nI'm really excited to grow in this skill and wanted to express that. I'll be lurking around this sub for a while to read about experiences, resources, and observe other opinions. Thank you so much, again, I am thrilled.",
+      "calibration_note": "Personal excitement, mild swearing ('get their shit done'), backstory. Clear human voice."
+    },
+    {
+      "id": "human_reddit_03",
+      "label": "human",
+      "platform": "reddit",
+      "expected_range": [
+        75,
+        92
+      ],
+      "source": "reddit_public_subreddit_unclear",
+      "text": "I actually appreciate this sentiment. I always ask what the 8-5 culture is like at a potential employer. Every employee I've ever had will work to 11pm and weekends to meet their deadlines. Of course on salary, so no extra pay. I will not allow my staff to take PTO for a doctors appointment. I tell my staff, you don't nickel and dime your time to the company. I won't nickel and dime it back to you.\nI will never work for an organization that runs like an adult daycare.",
+      "calibration_note": "Strong opinion, distinctive phrase ('adult daycare'). Short but clearly human."
+    },
+    {
+      "id": "human_reddit_04",
+      "label": "human",
+      "platform": "reddit",
+      "expected_range": [
+        75,
+        92
+      ],
+      "source": "reddit_public_subreddit_unclear",
+      "text": "I like the sentiment, but I do wish there was a segment of new startups intended specifically for people who want to work in an office.\nI despise spending my whole life in my house, but I definitely don't want to force anyone back to offices, orphaning their babies and pets and exploding commute expenses, and I don't want to work with people who don't want to be there.\nI just want a decent startup that's like, \"If you don't want to come in, that's great. There are a thousand companies for you. But if you want to come in, come work here.\"\nOf course coupled with the new reality that working from home is entirely possible -- sick people need to stay home, and if you have a furnace guy coming or your kid's babysitter isn't available, or you just don't feel like coming in that day, don't.\nThat's the environment I want to work in.",
+      "calibration_note": "Nuanced opinion, ' -- ' double dash usage, parenthetical specifics. Human."
+    },
+    {
+      "id": "human_linkedin_01",
+      "label": "human",
+      "platform": "linkedin",
+      "expected_range": [
+        68,
+        88
+      ],
+      "source": "linkedin_public_jon_carlos_okstad",
+      "text": "Hot take: ethical founders don't need to care less about sales.\n\nThey need to blame themselves less.\n\nBecause when you sell from service, it hits differently when someone aligned does not move forward.\n\nYou are not just thinking:\n\n\"I lost revenue.\"\n\nYou are thinking:\n\n\"She's still stuck.\"\n\n\"She still doesn't have support.\"\n\n\"She came so close to choosing the thing that could help.\"\n\nAnd that can hurt.\n\nEspecially if you are a coach, practitioner, consultant, or founder in the wellness space.\n\nBecause your work is not abstract.\n\nYou see the human being behind the decision.\n\nYou know what avoidance costs.\n\nYou know what waiting can reinforce.\n\nYou know what becomes possible when someone finally says yes to the right support.\n\nSo when they don't, it is easy to internalize it.\n\nBut an aligned person hesitating does not automatically mean:\n\n💭 Your message was wrong\n🪫 Your offer was weak\n🧵 Your sales process failed\n🎯 You should have pushed harder\n🪞 You are not good at selling\n\nSometimes it means they are still negotiating with fear.\n\nSometimes it means the cost of staying the same feels safer than the cost of changing.\n\nSometimes it means they want the outcome, but not yet the responsibility of choosing it.\n\nThat is buyer psychology.\n\nNot your personal failure.\n\nThe goal is not to become detached.\n\nThe goal is to become discerning.\n\nCare about the person.\n\nCare about the clarity.\n\nCare about the invitation.\n\nBut do not confuse ethical selling with emotional over-responsibility.\n\nYou can serve deeply without making yourself responsible for every decision someone is not ready to make.",
+      "calibration_note": "FC founder voice. Structured (emoji bullets) but intentional. CRITICAL TEST: detector must not flag intentional structure as AI. If this fails LinkedIn threshold of 65, detector is over-penalizing structure."
+    },
+    {
+      "id": "human_linkedin_02",
+      "label": "human",
+      "platform": "linkedin",
+      "expected_range": [
+        65,
+        85
+      ],
+      "source": "linkedin_public_jon_carlos_okstad",
+      "text": "Old way to read a sales call:\n\nThey were warm = they should buy.\n\nThey opened up = they are ready.\n\nThey said it felt aligned = the yes should be obvious.\n\nThey hesitated = something went wrong.\n\nThey did not buy = I failed.\n\nNew way to read a sales call:\n\nThey were warm = trust was present.\n\nThey opened up = emotional safety was created.\n\nThey said it felt aligned = resonance was real.\n\nThey hesitated = risk was still unresolved.\n\nThey did not buy = the decision process was incomplete.\n\nThis distinction matters.\n\nEspecially if you are a conscious founder, coach, consultant, or practitioner who deeply values ethical sales.\n\nBecause when you confuse connection with readiness, every \"not yet\" feels personal.\n\nYou start overanalyzing your words.\n\nYou wonder whether your offer is wrong.\n\nYou question whether the buyer was serious.\n\nOr worse, you start thinking you need to become more forceful to convert.\n\nBut the issue is not usually that you need to push harder.\n\nIt is that you need to diagnose better.\n\nA good conversation can create:\n\n🤝 Trust.\n🪟 Clarity.\n💡 Resonance.\n🔒 Safety.\n\nBut the buyer may still need to resolve:\n\n💎 \"Can I afford this?\"\n🪞 \"Can I trust myself?\"\n⏳ \"Is this the right time?\"\n🦋 \"Am I ready to change?\"\n⚖️ \"What will this decision require of me?\"\n\nThat is not objection-handling in the aggressive sense.\n\nThat is decision support.\n\nAnd it is a very different energy.\n\nThe goal is not to pressure someone into a yes.\n\nThe goal is to understand what still feels unsafe, unclear, or unfinished.\n\nBecause selling is not just about creating connections.\n\nIt is about helping the buyer complete an honest decision.",
+      "calibration_note": "FC founder voice. 'Old way / New way' structural pattern. Tests whether detector understands parallel structure ≠ AI structure."
+    },
+    {
+      "id": "human_linkedin_03",
+      "label": "human",
+      "platform": "linkedin",
+      "expected_range": [
+        65,
+        85
+      ],
+      "source": "linkedin_public_jon_carlos_okstad",
+      "text": "Slow buyers are not always low-intent buyers.\n\nSometimes they're trust-sensitive buyers doing due diligence.\n\nOld way to read a slow decision:\n\nThey're not serious.\n\nThey're too hesitant.\n\nMy messaging must not be working.\n\nI should push harder.\n\nNew way to read a slow decision:\n\nThey may still be building trust.\n\nThey may need more emotional safety, not more persuasion.\n\nThey may be deciding through alignment, not urgency.\n\nThey may need a clearer path, not a louder push.\n\nThis shift matters a lot in premium, trust-based markets.\n\nEspecially in health, wellness, coaching, and values-led service businesses.\n\nBecause thoughtful buyers often don't convert in one emotional spike.\n\nThey convert when enough things feel true at the same time:\n\n🌟 the person feels credible\n🔒 the process feels safe\n🧲 the offer feels aligned\n🧭 the next step feels clear\n\nThat is why ethical conversion is not about extracting certainty.\n\nIt is about helping certainty accumulate.",
+      "calibration_note": "FC founder voice. Shorter than 01/02 but same patterns. Tests consistency of detection on Jon's voice."
+    },
+    {
+      "id": "human_linkedin_04",
+      "label": "human",
+      "platform": "linkedin",
+      "expected_range": [
+        68,
+        85
+      ],
+      "source": "fc_team_fresh_write_jon_voice",
+      "text": "This is an important distinction.\n\nA lot of founders think their conversion problem means they need to become louder, more persuasive, or more \"sales-driven.\"\n\nBut often the real issue is not intensity. It's translation.\n\nThe buyer may already respect the work. They may even believe in the philosophy. But belief does not automatically create buying readiness.\n\nThere has to be a clear path from interest to trust to decision.\n\nThat path doesn't need pressure. It needs structure.\n\nEspecially for ethical brands, the goal is not to overpower hesitation. It's to reduce confusion enough that the right person can make a grounded choice.",
+      "calibration_note": "LinkedIn comment. Contains 'not X. It's Y.' pattern (often an AI tell). CRITICAL TEST: detector must recognize this as Jon-voice intentional rhetoric, not AI structural pattern. If this fails LinkedIn threshold of 65, the structural detection is too aggressive."
+    },
+    {
+      "id": "human_outreach_01",
+      "label": "human",
+      "platform": "outreach",
+      "expected_range": [
+        72,
+        88
+      ],
+      "source": "fc_team_fresh_write_jon_voice",
+      "text": "Hey Maya — I came across your work around nervous system healing and really liked how grounded your content feels.\n\nOne thing I noticed is that your message has a lot of depth, but I wonder if your sales pathway is making that depth as easy to understand as it could be.\n\nI work with health and wellness founders on ethical conversion — basically helping the right people feel clear enough to say yes without pressure tactics.\n\nNo pitchy thing here. Just thought there may be a useful conversation around how your message is currently translating into buyers.\n\nOpen to a quick fit check sometime?",
+      "calibration_note": "Outreach DM. Has em-dashes (natural Jon use). Specific reference ('nervous system healing'). Tests that detector doesn't blanket-penalize em-dashes."
+    },
+    {
+      "id": "human_outreach_02",
+      "label": "human",
+      "platform": "outreach",
+      "expected_range": [
+        70,
+        88
+      ],
+      "source": "fc_team_fresh_write_jon_voice",
+      "text": "Subject: Your work has strong trust signals\n\nHey Lena,\n\nI found your site through LinkedIn and wanted to reach out because your work feels very aligned with the kind of founders we're building FascinateCopy for.\n\nYou clearly care about transformation, not just \"selling a program.\" That matters.\n\nThe gap I often see with wellness founders is not lack of value. It's that the value is felt by existing clients, but not always obvious to new buyers before they commit.\n\nThat's the bridge we help build: authentic voice into a clearer buyer journey.\n\nNo pressure at all, but if you're currently trying to improve conversions without making the brand feel more aggressive, happy to compare notes.\n\nJon",
+      "calibration_note": "Outreach email with subject line. Slightly more formal. 'Not just X' structural echo present but in Jon's voice."
+    },
+    {
+      "id": "human_outreach_03",
+      "label": "human",
+      "platform": "outreach",
+      "expected_range": [
+        72,
+        88
+      ],
+      "source": "fc_team_fresh_write_jon_voice",
+      "text": "Hey Sarah — saw your post about helping women rebuild trust with their bodies. Really thoughtful.\n\nI'll keep this simple.\n\nA lot of conscious founders are already good at creating connection, but the actual \"next step\" in the business can feel unclear to the audience. So people appreciate the content, but don't move.\n\nThat's the kind of friction we help diagnose at FascinateCopy.\n\nNot asking you to buy anything. We're currently speaking with founders who want growth to feel more structured without becoming manipulative.\n\nWould it be useful to look at where your message might be losing buying momentum?",
+      "calibration_note": "Outreach DM. Short punchy sentences ('I'll keep this simple.'). Specific topic reference."
+    },
+    {
+      "id": "human_outreach_04",
+      "label": "human",
+      "platform": "outreach",
+      "expected_range": [
+        72,
+        88
+      ],
+      "source": "fc_team_fresh_write_jon_voice",
+      "text": "Subject: Thought this might be relevant\n\nHey Amira,\n\nI liked the way you talk about holistic nutrition. It feels human, not overproduced.\n\nThat's usually a good sign.\n\nI'm reaching out because we're working with heart-centered wellness founders who want better conversion, but don't want the usual loud funnel nonsense.\n\nThe work is less about adding pressure and more about creating a clear path. Almost like trail markers. People can still choose freely, but they're not wandering around confused.\n\nIf that's something you're actively thinking about, I'd be open to a quick conversation.\n\nEither way, respect the work you're doing.",
+      "calibration_note": "Outreach email. Distinctive Jon phrasing ('loud funnel nonsense', 'trail markers'). Strong human signal."
+    },
+    {
+      "id": "human_facebook_01",
+      "label": "human",
+      "platform": "facebook",
+      "expected_range": [
+        75,
+        90
+      ],
+      "source": "fc_team_fresh_write_jon_voice",
+      "text": "This is such a common tension. I don't think the issue is that people hate selling. I think they hate the version of selling they've been exposed to.\n\nWhen the only model you see is pressure, scarcity, fake urgency, and \"handle objections until they collapse,\" of course it feels wrong.\n\nBut selling can also just be helping someone understand whether the next step is right for them.\n\nThat shift matters.\n\nThe problem usually isn't ambition. It's that ambition hasn't been given an ethical structure yet.",
+      "calibration_note": "FB group reply. Strong opinion, short punchy paragraphs. Real conversational rhythm."
+    },
+    {
+      "id": "human_facebook_02",
+      "label": "human",
+      "platform": "facebook",
+      "expected_range": [
+        78,
+        92
+      ],
+      "source": "fc_team_fresh_write_jon_voice",
+      "text": "This is beautiful. Huge congratulations.\n\nAlso, I love that you didn't rush past the emotional part of the win. Sometimes people only celebrate the visible result, but the real milestone is who you had to become to hold that result without shrinking.\n\nThat's the part most people don't see.\n\nEnjoy this one properly. Not in the \"post a lesson from it immediately\" way either. Just actually let it land.\n\nRare, I know. Very rebellious.",
+      "calibration_note": "FB casual congrats. Distinctive voice ('Rare, I know. Very rebellious.'). Should score high."
+    },
+    {
+      "id": "human_facebook_03",
+      "label": "human",
+      "platform": "facebook",
+      "expected_range": [
+        75,
+        90
+      ],
+      "source": "fc_team_fresh_write_jon_voice",
+      "text": "I'd be careful not to confuse \"simple\" with \"shallow.\"\n\nA clear offer doesn't mean you remove the depth. It means you organize the depth so the buyer can actually understand what they're stepping into.\n\nA lot of wellness founders hide behind nuance because they're afraid that clarity will make them sound basic.\n\nBut clarity is not dilution.\n\nIt's translation.\n\nIf someone has to work too hard to understand your value, they'll usually just admire you quietly and not buy.",
+      "calibration_note": "FB group reply. Two-word standalone paragraph ('It's translation.') — tests rhythm/burstiness detection correctly accepts intentional variance."
+    },
+    {
+      "id": "human_facebook_04",
+      "label": "human",
+      "platform": "facebook",
+      "expected_range": [
+        75,
+        90
+      ],
+      "source": "fc_team_fresh_write_jon_voice",
+      "text": "I really relate to this. There's a strange grief in realizing that being good at the work is not the same as being understood by the market.\n\nIt can feel unfair at first.\n\nBut I think there's power in accepting it. Not cynically, just practically.\n\nYour responsibility isn't only to be excellent. It's also to make that excellence legible to the people who need it.\n\nThat's not selling out. That's building the bridge.",
+      "calibration_note": "FB supportive comment. Vulnerable, specific ('strange grief'). Real human emotional language."
+    },
+    {
+      "id": "human_email_01",
+      "label": "human",
+      "platform": "email",
+      "expected_range": [
+        78,
+        92
+      ],
+      "source": "fc_team_fresh_write_jon_voice",
+      "text": "Hey Julia,\n\nYes, I agree with the direction.\n\nI'd keep the first version simple and not over-engineer it. The risk here is us trying to make the process look more impressive than it needs to be.\n\nFor this stage, clarity beats sophistication.\n\nLet's focus on whether the user can understand the offer, feel the difference in tone, and know what the next step is without feeling pushed.\n\nIf those three things are working, we have something useful.\n\nWe can add nuance after we have real response data. Otherwise we're just decorating the map before we know the terrain.\n\nJon",
+      "calibration_note": "Internal email to Julia. Distinctive Jon metaphor ('decorating the map before we know the terrain'). Strong human."
+    },
+    {
+      "id": "human_email_02",
+      "label": "human",
+      "platform": "email",
+      "expected_range": [
+        75,
+        90
+      ],
+      "source": "fc_team_fresh_write_jon_voice",
+      "text": "Hey Robert,\n\nGood point.\n\nMy instinct is that we shouldn't position this as \"copywriting\" too narrowly. That makes people compare us with vendors.\n\nThe stronger frame is conversion clarity for ethical founders.\n\nCopy is part of it, obviously, but the real value is helping them translate depth into a structure buyers can move through.\n\nThat distinction matters because our best prospects don't just want prettier words. They want to feel like their growth system finally reflects their values.\n\nSo yes, I'd adjust the language slightly before we send it out.",
+      "calibration_note": "Peer email to Robert. Substantive, opinion-led, specific FC framing."
+    },
+    {
+      "id": "human_email_03",
+      "label": "human",
+      "platform": "email",
+      "expected_range": [
+        75,
+        90
+      ],
+      "source": "fc_team_fresh_write_jon_voice",
+      "text": "Hey Daniel,\n\nThanks for sending this over.\n\nI like the direction overall. The only thing I'd soften is the urgency language. Our brand can be direct, but it shouldn't sound like we're trying to corner someone into a decision.\n\nThe tone we're aiming for is more: \"Here's the cost of staying unclear, and here's a clean next step.\"\n\nNot: \"Act now or lose everything.\"\n\nSmall distinction, big trust difference.\n\nCould you revise that section with a calmer decision frame?\n\nEverything else is close.\n\nBest,\nJon",
+      "calibration_note": "Vendor reply. Uses quoted examples to show tone diff. Direct but warm."
+    },
+    {
+      "id": "human_email_04",
+      "label": "human",
+      "platform": "email",
+      "expected_range": [
+        85,
+        95
+      ],
+      "source": "fc_team_fresh_write_jon_voice",
+      "text": "Hey team,\n\nJust to clarify the intent here:\n\nWe're not trying to sound overly polished. The point is to capture how we actually think and communicate when we're not performing.\n\nSo please don't make the samples too \"brand voice.\" That will defeat the purpose.\n\nWrite like you would in Slack, Discord, email, or a thoughtful comment when you're not trying to impress anyone.\n\nA little uneven is fine. Human is fine.\n\nThe detector needs fingerprints, not a showroom.\n\nWhich is probably the most suspicious sentence I've written today, but you know what I mean.",
+      "calibration_note": "GOLD STANDARD sample. Meta-content about the calibration itself. The 'most suspicious sentence I've written today' line is undeniably human. If this scores under 80, the detector is broken."
+    }
+  ]
+}

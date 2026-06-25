@@ -1,0 +1,11 @@
+# Vercel CLI project link (contains orgId/projectId — keep out of git)
+.vercel
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Calibration run artifacts (keep results/.gitkeep, ignore the runs)
+calibration/results/run_*.json

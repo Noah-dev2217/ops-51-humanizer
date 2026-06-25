@@ -1,0 +1,111 @@
+{
+  "_comment": "Structural AI tells as regexes. Each entry: pattern (Python re syntax), severity, tell (short label), suggestion, flags (list of re flag names: IGNORECASE, MULTILINE). location_hint (sentence number) is computed by the scorer from the match position. The first 6 patterns are the spec seed list. The block after is added during V1 calibration (the spec's 6 alone left most AI samples passing). KEEP PATTERNS NARROW: broad rhetorical shapes like a bare 'not X. It's Y.' are deliberately NOT here because they also describe the FC founder voice (see human_linkedin_04). Every added pattern was checked against all 20 human samples to confirm zero false positives.",
+  "patterns": [
+    {
+      "pattern": "\\bnot just\\s+\\w+[\\w\\s,]*,?\\s+(but|but also)\\b",
+      "severity": 15,
+      "tell": "not just X but Y",
+      "suggestion": "split into two sentences or pick one",
+      "flags": ["IGNORECASE"]
+    },
+    {
+      "pattern": "it's not (just )?about .+?[—,] it's about",
+      "severity": 18,
+      "tell": "it's not about X it's about Y",
+      "suggestion": "say the one thing it IS about, directly",
+      "flags": ["IGNORECASE"]
+    },
+    {
+      "pattern": "^(In today's|When it comes to|In the world of|In the realm of)",
+      "severity": 12,
+      "tell": "generic opener",
+      "suggestion": "open with the actual point, not a frame",
+      "flags": ["IGNORECASE"]
+    },
+    {
+      "pattern": "\\b(firstly|secondly|thirdly|in conclusion|to summarize)\\b",
+      "severity": 8,
+      "tell": "essay connectors",
+      "suggestion": "drop the essay scaffolding; just say the next thing",
+      "flags": ["IGNORECASE"]
+    },
+    {
+      "pattern": "\\b(here's the thing|here's what|the truth is)\\b",
+      "severity": 6,
+      "tell": "LinkedIn cringe opener",
+      "suggestion": "cut the wind-up and state it",
+      "flags": ["IGNORECASE"]
+    },
+    {
+      "pattern": "\\bExcited to (announce|share)\\b",
+      "severity": 15,
+      "tell": "corporate announcement opener",
+      "suggestion": "lead with the thing itself, not your excitement about it",
+      "flags": ["IGNORECASE"]
+    },
+
+    {
+      "pattern": "(drop your thoughts|let me know in the comments|comment below|drop a comment|share your thoughts below|what would you (want|like) to see)",
+      "severity": 14,
+      "tell": "engagement bait CTA",
+      "suggestion": "cut the 'comment below' ask; let the post stand on its own",
+      "flags": ["IGNORECASE"]
+    },
+    {
+      "pattern": "^(this is |that'?s )?(absolutely |so |such )?(amazing|incredible|stunning|inspiring)\\b",
+      "severity": 8,
+      "tell": "effusive opener ('this is absolutely amazing')",
+      "suggestion": "lead with the specific thing you're reacting to, not the gush",
+      "flags": ["IGNORECASE"]
+    },
+    {
+      "pattern": "^(this is a |that'?s a )?(great|fantastic|excellent)\\s+question",
+      "severity": 12,
+      "tell": "'great question' opener",
+      "suggestion": "skip the validation and just answer",
+      "flags": ["IGNORECASE"]
+    },
+    {
+      "pattern": "hope (this|that) helps",
+      "severity": 10,
+      "tell": "'hope this helps' closer",
+      "suggestion": "just end; the closer reads as AI/forum-bot",
+      "flags": ["IGNORECASE"]
+    },
+    {
+      "pattern": "(please )?don'?t hesitate",
+      "severity": 10,
+      "tell": "'don't hesitate to reach out'",
+      "suggestion": "say 'let me know' or just stop",
+      "flags": ["IGNORECASE"]
+    },
+    {
+      "pattern": "thank you (so much )?for (reaching out|thinking of me)",
+      "severity": 8,
+      "tell": "templated email opener",
+      "suggestion": "get to the point; skip the thank-you preamble",
+      "flags": ["IGNORECASE"]
+    },
+    {
+      "pattern": "(^|\\n)\\s*\\d[\\).]\\s",
+      "severity": 8,
+      "tell": "numbered listicle",
+      "suggestion": "write it as prose, not a numbered list",
+      "flags": []
+    },
+    {
+      "pattern": "\\b(two|three|four|five)\\s+(lessons|takeaways|things|tips|reasons|ways|strategies|core skills|key)\\b",
+      "severity": 10,
+      "tell": "enumerated-lessons framing",
+      "suggestion": "tell the story instead of packaging it as N lessons",
+      "flags": ["IGNORECASE"]
+    },
+    {
+      "pattern": "marathon[\\s,—-]+not a sprint",
+      "severity": 8,
+      "tell": "'marathon not a sprint' cliche",
+      "suggestion": "cut the cliche entirely",
+      "flags": ["IGNORECASE"]
+    }
+  ]
+}

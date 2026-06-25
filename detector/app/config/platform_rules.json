@@ -1,0 +1,52 @@
+{
+  "_comment": "Per-platform thresholds and modifiers. threshold = pass mark. modifiers = list of {id, delta, tell, suggestion}; the detector logic for each id lives in app/rules/platform.py, but the delta and threshold are editable here without code. Positive deltas are bonuses (not surfaced as issues); negative deltas are surfaced in the issues array. structural_multiplier / rhythm_multiplier scale those rule categories for this platform (1.0 = no change). LinkedIn keeps 1.0 because the FC founder voice already clears threshold without softening - lower these only if Jon's samples start failing.",
+  "platforms": {
+    "reddit": {
+      "threshold": 75,
+      "structural_multiplier": 1.0,
+      "rhythm_multiplier": 1.0,
+      "modifiers": [
+        { "id": "title_case_opener", "delta": -15, "tell": "Title Case opener (reads like a headline, not a comment)", "suggestion": "start mid-thought, lowercase is fine on reddit" },
+        { "id": "lowercase_start", "delta": 5, "tell": "", "suggestion": "" },
+        { "id": "contractions", "delta": 5, "tell": "", "suggestion": "" },
+        { "id": "excited_to", "delta": -10, "tell": "corporate 'Excited to' energy on reddit", "suggestion": "reddit has zero corporate energy; just say the thing" }
+      ]
+    },
+    "linkedin": {
+      "threshold": 65,
+      "structural_multiplier": 1.0,
+      "rhythm_multiplier": 1.0,
+      "modifiers": [
+        { "id": "heres_what_i_learned", "delta": -20, "tell": "'Here's what I learned' thought-leader opener", "suggestion": "tell the specific story instead of framing it as a lesson" },
+        { "id": "no_specific_detail", "delta": -10, "tell": "no concrete detail or number", "suggestion": "add a real number, name, or specific" }
+      ]
+    },
+    "outreach": {
+      "threshold": 70,
+      "structural_multiplier": 1.0,
+      "rhythm_multiplier": 1.0,
+      "modifiers": [
+        { "id": "generic_opener", "delta": -15, "tell": "template outreach opener", "suggestion": "lead with something only this recipient would care about" },
+        { "id": "no_personalization", "delta": 0, "tell": "no personalization", "suggestion": "reference something specific about them (disabled by default - too noisy to detect reliably in V1)" }
+      ]
+    },
+    "facebook": {
+      "threshold": 70,
+      "structural_multiplier": 1.0,
+      "rhythm_multiplier": 1.0,
+      "modifiers": [
+        { "id": "lowercase_start", "delta": 5, "tell": "", "suggestion": "" },
+        { "id": "contractions", "delta": 5, "tell": "", "suggestion": "" },
+        { "id": "excited_to", "delta": -8, "tell": "corporate 'Excited to' energy", "suggestion": "keep it casual and personal" }
+      ]
+    },
+    "email": {
+      "threshold": 65,
+      "structural_multiplier": 1.0,
+      "rhythm_multiplier": 1.0,
+      "modifiers": [
+        { "id": "email_finds_you_well", "delta": -15, "tell": "'I hope this email finds you well'", "suggestion": "delete it and get to the point" }
+      ]
+    }
+  }
+}
